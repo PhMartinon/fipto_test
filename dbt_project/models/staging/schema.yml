@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_accounts
+    description: Cleaned and standardized account data
+    columns:
+      - name: account_id
+        description: Primary key for accounts
+        tests:
+          - unique
+          - not_null
+      - name: company_name
+        description: Name of the company
+      - name: account_currency
+        description: Default currency for the account
+      - name: status
+        description: Account status (active, suspended, closed)
+        tests:
+          - accepted_values:
+              values: ['active', 'suspended', 'closed']
+
+  - name: stg_transactions
+    description: Deduplicated transactions with final status
+    columns:
+      - name: transaction_id
+        description: Primary key for transactions
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        description: Foreign key to accounts
+        tests:
+          - not_null
+      - name: final_status
+        description: Final transaction status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'completed', 'failed']
+
+  - name: stg_exchange_rates
+    description: Daily exchange rates (morning rate)
+    columns:
+      - name: rate_id
+        description: Surrogate key for exchange rates
+        tests:
+          - unique
+          - not_null
+      - name: rate
+        description: Exchange rate value
+        tests:
+          - not_null
