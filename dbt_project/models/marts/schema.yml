@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_accounts
+    description: Account dimension with placeholder records for orphan transactions
+    columns:
+      - name: account_id
+        description: Primary key for accounts
+        tests:
+          - unique
+          - not_null
+      - name: is_valid_account
+        description: Flag indicating if this is a real account (true) or placeholder (false)
+        tests:
+          - not_null
+
+  - name: dim_dates
+    description: Date dimension covering transaction date range
+    columns:
+      - name: date_key
+        description: Primary key (calendar date)
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_transactions
+    description: Transaction fact table with EUR amounts
+    columns:
+      - name: transaction_id
+        description: Primary key for transactions
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        description: Foreign key to dim_accounts
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_accounts')
+              field: account_id
+      - name: amount_eur
+        description: Transaction amount converted to EUR
+        tests:
+          - not_null
+      - name: final_status
+        description: Final transaction status
+        tests:
+          - accepted_values:
+              values: ['pending', 'processing', 'completed', 'failed']
