@@ -1,0 +1,67 @@
+# Example schema.yml structure
+# Add your model definitions, tests, and documentation here
+
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data loaded from CSV seeds
+    schema: raw
+    tables:
+      - name: raw_accounts
+        description: Customer account information
+        columns:
+          - name: account_id
+            description: Unique identifier for the account
+          - name: company_name
+            description: Name of the company
+          - name: currency
+            description: Default currency for the account
+          - name: created_at
+            description: Account creation timestamp
+          - name: status
+            description: Account status (active, suspended, closed)
+
+      - name: raw_transactions
+        description: Payment transaction records
+        columns:
+          - name: transaction_id
+            description: Unique identifier for the transaction
+          - name: account_id
+            description: Foreign key to accounts
+          - name: amount
+            description: Transaction amount in source currency
+          - name: currency
+            description: Source currency
+          - name: target_currency
+            description: Target currency for conversion
+          - name: status
+            description: Transaction status (pending, processing, completed, failed)
+          - name: created_at
+            description: Transaction creation timestamp
+          - name: updated_at
+            description: Last update timestamp
+
+      - name: raw_exchange_rates
+        description: Daily exchange rates
+        columns:
+          - name: date
+            description: Rate date
+          - name: source_currency
+            description: Source currency code
+          - name: target_currency
+            description: Target currency code
+          - name: rate
+            description: Exchange rate
+          - name: updated_at
+            description: Rate update timestamp
+
+# Add your model definitions below
+# models:
+#   - name: stg_raw__accounts
+#     description: Staged accounts with cleaned data
+#     columns:
+#       - name: account_id
+#         tests:
+#           - unique
+#           - not_null

@@ -1,0 +1,3 @@
+# Create your staging models here
+# Suggested naming: stg_<source>__<table>.sql
+# Example: stg_raw__accounts.sql

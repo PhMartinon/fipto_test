@@ -1,0 +1,3 @@
+# Create your mart models here
+# Suggested naming: fact_<name>.sql, dim_<name>.sql
+# Example: fact_transactions.sql, dim_accounts.sql

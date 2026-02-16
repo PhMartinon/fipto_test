@@ -1,0 +1,43 @@
+name: 'fipto_analytics_test'
+version: '1.0.0'
+
+profile: 'fipto_analytics_test'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  fipto_analytics_test:
+    +schema: raw
+    raw_accounts:
+      +column_types:
+        account_id: varchar
+        company_name: varchar
+        currency: varchar
+        created_at: timestamp
+        status: varchar
+    raw_transactions:
+      +column_types:
+        transaction_id: varchar
+        account_id: varchar
+        amount: decimal(18,2)
+        currency: varchar
+        target_currency: varchar
+        status: varchar
+        created_at: timestamp
+        updated_at: timestamp
+    raw_exchange_rates:
+      +column_types:
+        date: date
+        source_currency: varchar
+        target_currency: varchar
+        rate: decimal(10,6)
+        updated_at: timestamp

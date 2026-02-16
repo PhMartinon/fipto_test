@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# dbt artifacts (also in dbt_project/.gitignore)
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+
+# OS
+.DS_Store

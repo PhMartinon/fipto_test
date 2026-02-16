@@ -1,0 +1,21 @@
+# Example profiles.yml for local development
+# Copy this to ~/.dbt/profiles.yml and adjust as needed
+
+fipto_analytics_test:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'target/dev.duckdb'
+      threads: 4
+
+    # Alternative: PostgreSQL
+    # dev:
+    #   type: postgres
+    #   host: localhost
+    #   user: postgres
+    #   password: postgres
+    #   port: 5432
+    #   dbname: analytics_test
+    #   schema: public
+    #   threads: 4
